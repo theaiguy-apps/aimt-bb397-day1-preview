@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 1 · The Brain and the Hands</title>
+<meta name="description" content="Day 1: build the brain of your AI employee in three steps, install twelve skills, publish one post.">
+<link rel="canonical" href="https://aimarketing.team/build-your-ai-employee/day-1/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#e90d41">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Purely Personal · AI Employee Challenge">
+<meta property="og:title" content="Day 1 · The Brain and the Hands">
+<meta property="og:description" content="Day 1: build the brain of your AI employee in three steps, install twelve skills, publish one post.">
+<meta property="og:url" content="https://aimarketing.team/build-your-ai-employee/day-1/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://aimarketing.team/build-your-ai-employee/day-1/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Day 1 of 3. Today you build the brain, and give it hands. Purely Personal · AI Employee Challenge">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Day 1 · The Brain and the Hands">
+<meta name="twitter:description" content="Day 1: build the brain of your AI employee in three steps, install twelve skills, publish one post.">
+<meta name="twitter:image" content="https://aimarketing.team/build-your-ai-employee/day-1/og-image.png">
+<meta name="twitter:image:alt" content="Day 1 of 3. Today you build the brain, and give it hands. Purely Personal · AI Employee Challenge">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Day 1 · The Brain and the Hands",
+  "description": "Day 1: build the brain of your AI employee in three steps, install twelve skills, publish one post.",
+  "url": "https://aimarketing.team/build-your-ai-employee/day-1/",
+  "inLanguage": "en"
+}
+</script>
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rethink+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root{
+  --red:#e90d41; --red-600:#c40a36; --red-050:#fff0f4; --red-100:#ffdde5;
+  --ink:#0d0d0f; --ink-70:#4a4e54; --ink-45:#797e85; --ink-25:#a9aeb4;
+  --paper:#fbfbf9; --card:#ffffff; --panel:#f5f7f8;
+  --line:#e7e9ec; --line-2:#d5d9de;
+  --ok:#0a8f5f; --ok-bg:#eefaf4; --ok-line:#bce8d4;
+  --warn:#a45a06; --warn-bg:#fff8ec; --warn-line:#f5dcb0;
+  --info:#1f5fa8; --info-bg:#eff6fd; --info-line:#c9e0f7;
+  --d:'Rethink Sans',system-ui,sans-serif;
+  --b:'Inter',system-ui,sans-serif;
+  --m:'JetBrains Mono',ui-monospace,monospace;
+  --sh:0 1px 2px rgba(13,13,15,.04),0 8px 24px -12px rgba(13,13,15,.10);
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--b);color:var(--ink);line-height:1.55;
+  background:
+    radial-gradient(900px 420px at 88% -8%,rgba(233,13,65,.055),transparent 60%),
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(13,13,15,.028) 47px 48px),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(13,13,15,.028) 47px 48px),
+    var(--paper);
+  min-height:100vh;padding-bottom:64px;
+}
+
+/* ── HEADER ───────────────────────────── */
+.top{position:sticky;top:0;z-index:80;background:rgba(251,251,249,.86);backdrop-filter:saturate(1.5) blur(14px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;padding:13px 32px;display:flex;align-items:center;gap:20px;justify-content:space-between;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:11px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--red-100);flex:none}
+.mark-t{font-family:var(--d);font-weight:800;font-size:14.5px;letter-spacing:-.012em}
+.mark-s{font-family:var(--m);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-45);margin-top:1px}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap}
+.navlinks a{font-family:var(--m);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-45);text-decoration:none;padding:6px 10px;border-radius:7px;transition:.14s;white-space:nowrap}
+.navlinks a:hover{color:var(--red);background:var(--red-050)}
+.prog{height:2px;background:var(--red);width:0;transition:width .1s linear}
+
+/* ── LAYOUT ───────────────────────────── */
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+.hero{padding:64px 0 44px;border-bottom:1px solid var(--line);margin-bottom:44px}
+.eyebrow{font-family:var(--m);font-size:10.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--red);margin-bottom:16px;display:flex;align-items:center;gap:9px}
+.eyebrow::before{content:'';width:22px;height:1.5px;background:var(--red);flex:none}
+h1{font-family:var(--d);font-weight:800;font-size:clamp(36px,5.4vw,58px);line-height:1.02;letter-spacing:-.032em;margin-bottom:18px;max-width:20ch}
+h1 em{font-style:normal;color:var(--red)}
+.lede{font-size:17px;line-height:1.6;color:var(--ink-70);max-width:66ch}
+.lede strong{color:var(--ink);font-weight:600}
+
+.statbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:34px}
+.stat{background:var(--card);padding:17px 20px}
+.stat-n{font-family:var(--d);font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--red);line-height:1}
+.stat-l{font-family:var(--m);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-45);margin-top:7px}
+
+/* ── SECTIONS ─────────────────────────── */
+section{margin-bottom:52px;scroll-margin-top:96px}
+.sec-head{margin-bottom:24px}
+.sec-k{font-family:var(--m);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-45);margin-bottom:10px}
+h2{font-family:var(--d);font-weight:800;font-size:clamp(25px,3.2vw,33px);line-height:1.1;letter-spacing:-.026em}
+h2 em{font-style:normal;color:var(--red)}
+h3{font-family:var(--d);font-weight:700;font-size:19px;letter-spacing:-.016em;margin-bottom:9px}
+h4{font-family:var(--d);font-weight:700;font-size:15px;letter-spacing:-.008em;margin-bottom:7px}
+p{margin-bottom:13px;color:var(--ink-70)}
+p:last-child{margin-bottom:0}
+p strong,li strong{color:var(--ink);font-weight:600}
+a{color:var(--red);text-decoration:none;border-bottom:1px solid var(--red-100)}
+a:hover{border-bottom-color:var(--red)}
+.sec-lede{font-size:15.5px;color:var(--ink-70);max-width:70ch;margin-top:12px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 28px;box-shadow:var(--sh);margin-bottom:18px}
+.card-tight{padding:20px 22px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
+
+/* ── STEP RAIL ────────────────────────── */
+.rail{position:relative;padding-left:56px}
+.rail::before{content:'';position:absolute;left:17px;top:12px;bottom:12px;width:1.5px;background:linear-gradient(180deg,var(--red) 0%,var(--red-100) 55%,var(--line) 100%)}
+.step{position:relative;margin-bottom:18px}
+.step:last-child{margin-bottom:0}
+.step-n{position:absolute;left:-56px;top:0;width:36px;height:36px;border-radius:50%;background:var(--card);border:1.5px solid var(--red);color:var(--red);font-family:var(--d);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px var(--paper)}
+.step-body{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;box-shadow:var(--sh)}
+.step-t{font-family:var(--d);font-weight:700;font-size:17.5px;letter-spacing:-.014em;margin-bottom:5px;display:block;overflow:hidden}
+.step-time{float:right;font-family:var(--m);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-45);white-space:nowrap;font-weight:500;margin-left:16px;line-height:2.4}
+.step-d{font-size:14.5px;color:var(--ink-70)}
+.step-d p{font-size:14.5px}
+
+/* ── CODE ─────────────────────────────── */
+.code{position:relative;background:var(--panel);border:1px solid var(--line-2);border-radius:11px;margin:13px 0}
+.code-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 13px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.6);border-radius:11px 11px 0 0}
+.code-l{font-family:var(--m);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-45)}
+.copy{font-family:var(--m);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;background:var(--ink);color:#fff;border:none;padding:5px 11px;border-radius:6px;cursor:pointer;transition:.14s;font-weight:500}
+.copy:hover{background:var(--red)}
+.copy.done{background:var(--ok)}
+.code pre{padding:15px 17px;font-family:var(--m);font-size:12.5px;line-height:1.66;color:var(--ink);white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+code.inl{font-family:var(--m);font-size:.885em;background:var(--red-050);color:var(--red-600);padding:2px 6px;border-radius:5px;border:1px solid var(--red-100);white-space:nowrap}
+.url{font-family:var(--m);font-size:13.5px;background:var(--ink);color:#fff;padding:11px 15px;border-radius:9px;display:inline-block;letter-spacing:.01em;word-break:break-all}
+.url b{color:#ff7a9c;font-weight:500}
+
+/* ── CALLOUTS ─────────────────────────── */
+.note{border-radius:11px;padding:15px 18px;margin:14px 0;font-size:14px;line-height:1.58;border:1px solid}
+.note b{display:block;font-family:var(--d);font-weight:700;font-size:12.5px;letter-spacing:.03em;margin-bottom:5px;text-transform:uppercase}
+.note p{font-size:14px;color:inherit;opacity:.92}
+.n-warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn)}
+.n-ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.n-info{background:var(--info-bg);border-color:var(--info-line);color:var(--info)}
+.n-red{background:var(--red-050);border-color:var(--red-100);color:var(--red-600)}
+
+/* ── LISTS ────────────────────────────── */
+ul.clean,ol.clean{list-style:none;margin:11px 0}
+ul.clean li,ol.clean li{position:relative;padding-left:25px;margin-bottom:8px;font-size:14.5px;color:var(--ink-70)}
+ul.clean li::before{content:'';position:absolute;left:5px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+ul.check li::before{content:'✓';left:2px;top:0;width:auto;height:auto;background:none;color:var(--ok);font-weight:700;font-size:13.5px}
+ul.cross li::before{content:'✕';left:3px;top:0;width:auto;height:auto;background:none;color:var(--ink-25);font-weight:700;font-size:12.5px}
+ol.clean{counter-reset:c}
+ol.clean li{counter-increment:c}
+ol.clean li::before{content:counter(c);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:5px;background:var(--red-050);border:1px solid var(--red-100);color:var(--red-600);font-family:var(--m);font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* ── TABLE ────────────────────────────── */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--sh)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+th{background:var(--panel);font-family:var(--m);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-45);text-align:left;padding:11px 15px;border-bottom:1px solid var(--line-2);font-weight:500;white-space:nowrap}
+td{padding:12px 15px;border-bottom:1px solid var(--line);color:var(--ink-70);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fcfcfb}
+td strong{color:var(--ink)}
+.t-time{font-family:var(--m);font-size:12px;color:var(--ink);white-space:nowrap;font-weight:500}
+
+/* ── CHIPS / PILLS ────────────────────── */
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}
+.chip{font-family:var(--m);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-45);background:var(--card);white-space:nowrap}
+.chip.on{border-color:var(--red);color:var(--red);background:var(--red-050)}
+.chip.g{border-color:var(--ok-line);color:var(--ok);background:var(--ok-bg)}
+.badge{display:inline-block;font-family:var(--m);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:var(--red);color:#fff;font-weight:500;vertical-align:middle}
+.badge.gray{background:var(--ink-25)}
+.badge.green{background:var(--ok)}
+.badge.dark{background:var(--ink)}
+
+/* ── FORM FIELDS ──────────────────────── */
+.f{margin-bottom:20px}
+.f-l{display:block;font-family:var(--d);font-weight:700;font-size:14px;letter-spacing:-.008em;margin-bottom:3px}
+.f-l .req{color:var(--red);font-family:var(--m);font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-left:7px;vertical-align:middle;font-weight:500}
+.f-h{font-size:12.5px;color:var(--ink-45);margin-bottom:8px;line-height:1.5}
+.f input,.f select,.f textarea{width:100%;font-family:var(--b);font-size:14px;padding:11px 14px;border:1.5px solid var(--line-2);background:#fdfdfc;color:var(--ink);border-radius:9px;transition:.14s;line-height:1.55}
+.f textarea{min-height:104px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--red);background:#fff;box-shadow:0 0 0 3.5px var(--red-050)}
+.f-c{font-family:var(--m);font-size:10px;color:var(--ink-25);margin-top:5px;text-align:right}
+.f-c.ok{color:var(--ok)}
+
+/* ── OUTPUT PANEL ─────────────────────── */
+.out{background:var(--card);border:1.5px solid var(--red);border-radius:var(--r);overflow:hidden;box-shadow:0 2px 4px rgba(233,13,65,.06),0 16px 40px -20px rgba(233,13,65,.32)}
+.out-h{background:var(--red-050);border-bottom:1px solid var(--red-100);padding:20px 26px}
+.out-b{padding:24px 26px}
+.out-box{background:var(--panel);border:1px solid var(--line-2);border-radius:11px;padding:18px;font-family:var(--m);font-size:11.5px;line-height:1.68;white-space:pre-wrap;max-height:340px;overflow-y:auto;color:var(--ink)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font-family:var(--d);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:13px 22px;border:none;border-radius:9px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn-p{background:var(--red);color:#fff}
+.btn-p:hover{background:var(--red-600)}
+.btn-p.done{background:var(--ok)}
+.btn-s{background:var(--card);color:var(--ink);border:1.5px solid var(--line-2)}
+.btn-s:hover{border-color:var(--ink);background:var(--panel)}
+.btn-d{background:var(--ink);color:#fff}
+.btn-d:hover{background:var(--red)}
+
+/* ── MODE TOGGLE ──────────────────────── */
+.modebar{position:sticky;top:60px;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:var(--sh);margin-bottom:22px}
+.modes{display:flex;gap:5px;background:var(--panel);padding:4px;border-radius:9px}
+.mode{font-family:var(--d);font-weight:700;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;padding:8px 16px;border:none;background:transparent;color:var(--ink-45);border-radius:6px;cursor:pointer;transition:.14s}
+.mode.on{background:var(--red);color:#fff}
+.mode-note{font-family:var(--m);font-size:10.5px;color:var(--ink-45);letter-spacing:.03em}
+body.express .full-only{display:none}
+
+/* ── MISC ─────────────────────────────── */
+.kbd{font-family:var(--m);font-size:11px;background:var(--card);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:2px 6px;color:var(--ink);white-space:nowrap}
+.hr{height:1px;background:var(--line);margin:38px 0;border:none}
+.foot{border-top:1px solid var(--line);margin-top:56px;padding:26px 0;font-family:var(--m);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-25);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,14px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:10px;font-family:var(--d);font-weight:700;font-size:13px;z-index:300;opacity:0;transition:.24s;pointer-events:none;box-shadow:0 10px 32px rgba(0,0,0,.22)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.tick{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:var(--ok-bg);border:1px solid var(--ok-line);color:var(--ok);font-size:11px;font-weight:700;flex:none}
+
+@media (max-width:640px){
+  .wrap,.top-in{padding-left:18px;padding-right:18px}
+  .rail{padding-left:0}
+  .rail::before{display:none}
+  .step-n{position:static;margin-bottom:11px}
+  .hero{padding:40px 0 32px}
+  .navlinks{display:none}
+}
+@media print{
+  .top,.btns,.modebar,.toast,.copy{display:none!important}
+  body{background:#fff;padding:0}
+  body.express .full-only{display:block}
+  .card,.step-body,.out,.tbl-wrap{box-shadow:none;break-inside:avoid}
+  section{break-inside:auto}
+  .step{break-inside:avoid}
+  @page{margin:1.3cm;size:A4}
+}
+
+/* ── SAVE STATUS ──────────────────────── */
+.savechip{display:inline-flex;align-items:center;gap:7px;font-family:var(--m);font-size:10.5px;letter-spacing:.06em;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink-45);transition:.2s;white-space:nowrap}
+.savechip .sd{width:7px;height:7px;border-radius:50%;background:var(--ink-25);flex:none}
+.savechip.warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn)}
+.savechip.warn .sd{background:var(--warn);animation:blip 1.6s infinite}
+.savechip.saved{border-color:var(--ok-line);background:var(--ok-bg);color:var(--ok)}
+.savechip.saved .sd{background:var(--ok)}
+@keyframes blip{50%{opacity:.35}}
+
+/* ── LOCATION MAP ─────────────────────── */
+.map td:first-child{font-family:var(--d);font-weight:700;color:var(--ink);white-space:nowrap}
+.map td:nth-child(2){font-family:var(--m);font-size:12px;color:var(--red-600)}
+
+/* ── PLAIN-LANGUAGE GLOSS ─────────────── */
+.gloss{font-size:12.5px;color:var(--ink-45);font-style:italic;margin-top:-6px;margin-bottom:12px}
+
+/* ── COMMAND PAGE ─────────────────────── */
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;box-shadow:var(--sh);text-decoration:none;color:inherit;transition:.16s;position:relative;overflow:hidden}
+.tile:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:0 2px 4px rgba(233,13,65,.06),0 18px 40px -22px rgba(233,13,65,.4)}
+.tile::after{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red);opacity:0;transition:.16s}
+.tile:hover::after{opacity:1}
+.tile-k{font-family:var(--m);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-45);margin-bottom:9px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.tile-t{font-family:var(--d);font-weight:800;font-size:21px;letter-spacing:-.02em;margin-bottom:7px;line-height:1.15}
+.tile-d{font-size:14px;color:var(--ink-70);line-height:1.5;margin-bottom:14px}
+.tile-u{font-family:var(--m);font-size:11px;color:var(--ink-25);word-break:break-all;border-top:1px solid var(--line);padding-top:11px}
+.tile:hover .tile-u{color:var(--red)}
+.tile.audience{border-style:dashed}
+.copyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.linkline{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:8px;flex-wrap:wrap}
+.linkline-l{font-family:var(--d);font-weight:700;font-size:14px;white-space:nowrap}
+.linkline-u{font-family:var(--m);font-size:11.5px;color:var(--ink-45);word-break:break-all;flex:1;min-width:200px}
+.mini{font-family:var(--m);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;background:var(--ink);color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;transition:.14s;font-weight:500;white-space:nowrap}
+.mini:hover{background:var(--red)}
+.mini.done{background:var(--ok)}
+
+/* ── DECISION LIST ────────────────────── */
+.dec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:18px;overflow:hidden}
+.dec-h{padding:20px 24px 0}
+.dec-b{padding:0 24px 20px}
+.dec-id{font-family:var(--m);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-45);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.dec-t{font-family:var(--d);font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.2;margin-bottom:10px}
+.dec-row{display:grid;grid-template-columns:104px 1fr;gap:10px 16px;font-size:14.5px;margin-top:14px;align-items:start}
+.dec-k{font-family:var(--m);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-45);padding-top:3px}
+.dec-v{color:var(--ink-70)}
+.dec-v strong{color:var(--ink)}
+.dec-foot{border-top:1px solid var(--line);background:var(--panel);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.dec.yes{border-color:var(--ok-line)}
+.dec.yes .dec-foot{background:var(--ok-bg)}
+.dec.no{opacity:.55}
+.dec.no .dec-foot{background:var(--panel)}
+.vote{display:flex;gap:6px}
+.vbtn{font-family:var(--d);font-weight:700;font-size:11px;letter-spacing:.09em;text-transform:uppercase;padding:8px 16px;border:1.5px solid var(--line-2);background:var(--card);color:var(--ink-45);border-radius:7px;cursor:pointer;transition:.14s}
+.vbtn:hover{border-color:var(--ink);color:var(--ink)}
+.vbtn.on-yes{background:var(--ok);border-color:var(--ok);color:#fff}
+.vbtn.on-no{background:var(--ink-25);border-color:var(--ink-25);color:#fff}
+.dec-cost{font-family:var(--m);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-45)}
+.opt{border:1.5px solid var(--line-2);border-radius:11px;padding:18px 20px;margin-bottom:12px;background:var(--card);cursor:pointer;transition:.14s}
+.opt:hover{border-color:var(--ink)}
+.opt.pick{border-color:var(--red);background:var(--red-050)}
+.opt-t{font-family:var(--d);font-weight:800;font-size:16px;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.opt-map{display:grid;grid-template-columns:70px 1fr;gap:5px 14px;font-size:13.5px;margin-top:10px}
+.opt-map b{font-family:var(--m);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-45);padding-top:2px}
+
+/* ── flow diagram ───────────────────────────────────────────── */
+.flow{border:1px solid var(--line);border-radius:13px;background:var(--card);padding:20px 22px;margin:18px 0;overflow-x:auto}
+.flow-k{font-family:var(--m);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-45);margin-bottom:14px}
+.flow-row{display:flex;align-items:stretch;gap:0;min-width:min-content}
+.fnode{flex:1 1 0;min-width:112px;border:1.5px solid var(--line-2);border-radius:10px;padding:12px 13px;background:var(--panel);position:relative;transition:.18s}
+.fnode:hover{border-color:var(--red);background:var(--red-050);transform:translateY(-2px)}
+.fnode-n{font-family:var(--m);font-size:9px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+.fnode-t{font-family:var(--d);font-weight:800;font-size:12.5px;line-height:1.28;letter-spacing:-.01em;margin-bottom:5px;overflow-wrap:anywhere;word-break:break-word}
+.fnode-d{font-size:11px;line-height:1.45;color:var(--ink-45)}
+.farrow{flex:0 0 26px;display:flex;align-items:center;justify-content:center;color:var(--ink-25);font-size:15px;font-family:var(--m)}
+.fnode.src{background:var(--red-050);border-color:var(--red-100)}
+.fnode.src .fnode-n{color:var(--red-600)}
+.fnode.out{border-color:var(--ok-line);background:var(--ok-bg)}
+.fnode.out .fnode-n{color:var(--ok)}
+.flow-foot{margin-top:13px;padding-top:11px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink-45);line-height:1.5}
+.flow-foot b{font-family:var(--m);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-70);margin-right:7px}
+@media(max-width:760px){
+  .flow-row{flex-direction:column}
+  .fnode{min-width:0}
+  .farrow{flex:0 0 22px;transform:rotate(90deg)}
+}
+
+/* ── yesterday becomes today map ─────────────────────────────── */
+.bridge{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--card);margin-bottom:14px;transition:.18s}
+.bridge:hover{border-color:var(--red);box-shadow:0 14px 34px -16px rgba(13,13,15,.18)}
+.bcell{padding:18px 20px;border-right:1px solid var(--line);position:relative}
+.bcell:last-child{border-right:none}
+.bcell-k{font-family:var(--m);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-45);margin-bottom:9px}
+.bcell-t{font-family:var(--d);font-weight:800;font-size:15px;letter-spacing:-.015em;margin-bottom:6px}
+.bcell-d{font-size:12.5px;line-height:1.5;color:var(--ink-45)}
+.bcell.was{background:var(--panel)}
+.bcell.was .bcell-t{color:var(--ink-70)}
+.bcell.now .bcell-k{color:var(--red)}
+.bcell.now .bcell-t{color:var(--red-600)}
+.bcell.got{background:var(--ok-bg)}
+.bcell.got .bcell-k{color:var(--ok)}
+.btime{display:inline-block;font-family:var(--m);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;background:var(--card);border:1px solid var(--line-2);border-radius:5px;padding:2px 7px;margin-top:9px;color:var(--ink-70)}
+@media(max-width:760px){.bridge{grid-template-columns:1fr}.bcell{border-right:none;border-bottom:1px solid var(--line)}.bcell:last-child{border-bottom:none}}
+/* ── INTERFACE VARIANTS ───────────────── */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(224px,1fr));gap:14px;margin:16px 0}
+.shot{border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;box-shadow:var(--sh)}
+.shot-i{display:block;width:100%;height:360px;object-fit:contain;background:#141416}
+.mock{flex:1;height:360px;background:#141416;padding:15px 16px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:11px}
+.mock-tag{position:absolute;top:10px;right:11px;font-family:var(--m);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#868b92;border:1px solid #2e3034;border-radius:999px;padding:3px 8px}
+.mock-h{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;color:#f2f2f3;padding-bottom:10px;border-bottom:1px solid #232529}
+.mock-dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex:none}
+.mock-k{font-family:var(--m);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:#777c83;margin-bottom:6px}
+.mock-bub{background:#1d1f23;border:1px solid #2a2d31;border-radius:9px;padding:9px 11px;font-size:10.5px;color:#c9cbd0;line-height:1.45}
+.mock-row{display:flex;align-items:center;gap:9px;font-size:10.5px;color:#c9cbd0;padding:4px 0}
+.mock-pip{width:11px;height:11px;border-radius:50%;border:1.5px solid #c98a2e;border-top-color:transparent;flex:none}
+.mock-pip.done{background:#2f6e55;border-color:#2f6e55}
+.mock-files{display:flex;gap:6px;flex-wrap:wrap}
+.mock-f{font-family:var(--m);font-size:8.5px;color:#aeb2b8;background:#1d1f23;border:1px solid #2a2d31;border-radius:6px;padding:4px 7px;white-space:nowrap}
+.mock-sp{flex:1;min-height:4px}
+.shot-c{padding:13px 15px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.52;color:var(--ink-70)}
+.shot-k{font-family:var(--m);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.shot-c b{display:block;font-family:var(--d);font-weight:700;font-size:13.5px;letter-spacing:-.012em;color:var(--ink);margin-bottom:5px}
+@media(max-width:640px){.shots{grid-template-columns:1fr}.shot-i,.mock{height:auto}.mock{min-height:320px}.shot-i{object-fit:contain}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="mark">
+      <span class="dot"></span>
+      <div>
+        <div class="mark-t">Day 1 · The Brain and the Hands</div>
+        <div class="mark-s">Purely Personal · AI Employee Challenge</div>
+      </div>
+    </div>
+    <nav class="navlinks">
+      <a href="#start">Start here</a>
+      <a href="#brain">The brain · 3 steps</a>
+      <a href="#skills">Install skills</a>
+      <a href="#post">First post</a>
+      <a href="#homework">Tonight</a>
+    </nav>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Day 1 of 3</div>
+    <h1>Today you build the brain, and give it <em>hands</em>.</h1>
+    <p class="lede">An AI employee is useless until it knows two things: who it is writing for, and how you sound. That is the brain, and you build it in three steps. Then come the hands: twelve specialists that each do one job, and all of them read the brain. You publish a post before the session ends.</p>
+  </div>
+
+  <!-- START -->
+  <section id="start">
+    <div class="card">
+      <h3 style="margin-bottom:12px">Before you start</h3>
+      <ul class="clean check">
+        <li>Claude paid account, signed in. The free plan cannot install skills</li>
+        <li>Nothing else. Claude has a microphone built in and you will use it today</li>
+        <li>LinkedIn open in a tab</li>
+      </ul>
+      <div class="note n-warn" style="margin-bottom:0">
+        <b>Say your answers out loud today</b>
+        <p>Two of the three steps ask you to talk rather than type. People write in a stiffer voice than they speak in, and that stiffness ends up in every post your employee writes for the next month.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 0 · PROJECT -->
+  <section id="project">
+    <div class="sec-head">
+      <div class="sec-k">Before anything else · 2 minutes</div>
+      <h2>First, the <em>head</em>.</h2>
+      <p class="sec-lede">Make one Claude Project. That project is the head, and everything you build across the three days lives inside it: what your employee knows, what it can do, and what it can reach.</p>
+    </div>
+    <div class="rail">
+      <div class="step"><div class="step-n">1</div><div class="step-body">
+        <div class="step-t">Claude sidebar → Projects → New project</div>
+        <div class="step-d">Name it exactly this, so it is easy to find on Day 3:
+          <div class="code"><div class="code-bar"><span class="code-l">Project name</span><button class="copy">Copy</button></div><pre>AI Marketing Employee</pre></div>
+          No description needed.
+        </div>
+      </div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-body">
+        <div class="step-t">If your screen does not match the person next to you</div>
+        <div class="step-d">
+          <p>Claude is part way through changing how Projects look, and it is being rolled out to people in batches. Three of you in this room can open the same project and see three different screens. Nothing in this guide changes because of it. Only the layout and the names move.</p>
+          <div class="shots">
+
+            <figure class="shot">
+              <img class="shot-i" src="img/layout-a.webp" width="610" height="861" loading="lazy" decoding="async" alt="A Claude project sidebar with Instructions, Memory and Context stacked down the page, a bar reading 2 percent of project capacity used, and uploaded markdown files shown as cards.">
+              <figcaption class="shot-c">
+                <div class="shot-k">Layout A</div>
+                <b>Context, opened out</b>
+                Instructions, Memory and Context run down the right, every file shows as a card, and a bar tells you how full the project is. Files go in through the <code class="inl">+</code> next to Context.
+              </figcaption>
+            </figure>
+
+            <figure class="shot">
+              <img class="shot-i" src="img/layout-b.webp" width="660" height="454" loading="lazy" decoding="async" alt="A Claude project sidebar folded into four rows: Instructions, Context with a file count, Memory, and Scheduled.">
+              <figcaption class="shot-c">
+                <div class="shot-k">Layout B</div>
+                <b>Context, folded up</b>
+                The same things as one row each, with a file count instead of cards, plus a Scheduled row. Press <code class="inl">Add</code> on the Context row and you get the same panel as Layout A.
+              </figcaption>
+            </figure>
+
+            <figure class="shot">
+              <div class="mock" role="img" aria-label="A sketch of the one-chat Claude project: a single conversation named AI Marketing Employee, three threads working inside it, and a Library holding the files.">
+                <span class="mock-tag">Sketch</span>
+                <div class="mock-h"><span class="mock-dot"></span>AI Marketing Employee</div>
+                <div>
+                  <div class="mock-k">The project is this one chat</div>
+                  <div class="mock-bub">Write this week's posts from my Business Brain.</div>
+                </div>
+                <div>
+                  <div class="mock-k">Threads</div>
+                  <div class="mock-row"><span class="mock-pip"></span>Researching the competitor</div>
+                  <div class="mock-row"><span class="mock-pip"></span>Drafting three posts</div>
+                  <div class="mock-row"><span class="mock-pip done"></span>Read the Business Brain</div>
+                </div>
+                <div class="mock-sp"></div>
+                <div>
+                  <div class="mock-k">Library</div>
+                  <div class="mock-files"><span class="mock-f">BUSINESS-BRAIN.md</span><span class="mock-f">ICP.md</span><span class="mock-f">post-1.md</span></div>
+                </div>
+              </div>
+              <figcaption class="shot-c">
+                <div class="shot-k">Layout C</div>
+                <b>The project that is one chat</b>
+                The whole project is a single conversation, the work runs as threads inside it, and files sit in a <strong>Library</strong> rather than Context. Uncommon on this challenge. <strong>Drawn from Anthropic's description, not a screenshot</strong>, so put yours in the chat and it gets swapped for the real thing.
+              </figcaption>
+            </figure>
+
+          </div>
+          <div class="note n-info" style="margin-bottom:0">
+            <b>The only thing you have to find</b>
+            <p>Whichever layout you got, look at the <strong>right-hand side</strong> of the project. The box your documents go into is called <strong>Context</strong>, or <strong>Project knowledge</strong> on older accounts, or <strong>Library</strong> in Layout C. One box, three names. That is where <code class="inl">BUSINESS-BRAIN.md</code> ends up at the end of today.</p>
+          </div>
+        </div>
+      </div></div>
+
+      <div class="step"><div class="step-n">3</div><div class="step-body">
+        <div class="step-t">One head, not five</div>
+        <div class="step-d">Every chat you start today happens inside this project. A body only gets one head. People who make a new project for each exercise are the people whose setup stops working on Saturday.</div>
+      </div></div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- THE BRAIN -->
+  <section id="brain">
+    <div class="sec-head">
+      <div class="sec-k">The main work of Day 1</div>
+      <h2>Three steps. Three documents. One <em>brain</em>.</h2>
+      <p class="sec-lede">Each one is its own page with the questions and a copy button. Do them in order, because Step 3 needs what Steps 1 and 2 produce.</p>
+    </div>
+
+    <div class="rail">
+
+      <div class="step"><div class="step-n">1</div><div class="step-body">
+        <div class="step-t">Your ICP<span class="step-time">≈ 15 minutes</span></div>
+        <div class="step-d">
+          <p>Eight plain questions about the person you sell to. Answer them, press copy, paste into Claude. You get back a full customer profile.</p>
+          <p><strong>You finish with:</strong> <code class="inl">ICP.md</code> saved on your computer.</p>
+          <a class="btn btn-p" href="https://day-1-icp-exercise.vercel.app/" target="_blank" style="border-bottom:none">Open Step 1 · Your ICP</a>
+        </div>
+      </div></div>
+
+      <div class="step"><div class="step-n">2</div><div class="step-body">
+        <div class="step-t">Your Voice DNA<span class="step-time">≈ 25 minutes</span></div>
+        <div class="step-d">
+          <p>Five questions you answer out loud, four or five minutes each. No editing, no tidying up. Press copy, paste into Claude.</p>
+          <p><strong>You finish with:</strong> <code class="inl">VOICE-DNA.md</code> saved on your computer.</p>
+          <a class="btn btn-p" href="https://day-1-voice-dna.vercel.app/" target="_blank" style="border-bottom:none">Open Step 2 · Your Voice DNA</a>
+        </div>
+      </div></div>
+
+      <div class="step"><div class="step-n">3</div><div class="step-body">
+        <div class="step-t">Your Business Brain<span class="step-time">≈ 5 minutes</span></div>
+        <div class="step-d">
+          <p>Paste the two documents in, press copy, paste into Claude. It welds them into one file and adds the rules about what your employee must never do.</p>
+          <p><strong>You finish with:</strong> <code class="inl">BUSINESS-BRAIN.md</code> sitting in your project's Context panel, the one from Step 2 above. That is the brain installed.</p>
+          <a class="btn btn-p" href="https://day-1-business-brain-exercise.vercel.app/" target="_blank" style="border-bottom:none">Open Step 3 · Your Business Brain</a>
+        </div>
+      </div></div>
+
+    </div>
+
+    <div class="note n-red">
+      <b>One entry in Context, not three</b>
+      <p>The Business Brain already contains your ICP and your voice. Adding all three files means Claude reads the same thing three times in three slightly different versions and gets less decisive, not more. Keep the other two on your computer as backups.</p>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head">
+      <div class="sec-k">About 12 minutes</div>
+      <h2>Now give it <em>hands</em>.</h2>
+      <p class="sec-lede">A skill is a folder of instructions Claude loads when the job calls for it. Instead of one assistant that is average at everything, you get twelve pairs of hands that are each very good at one thing. All of them read the brain you just built, so all of them sound like you.</p>
+    </div>
+
+    <div class="note n-red">
+      <p style="margin-bottom:10px">Everything below is in this folder. Sign into Google first or it will not open.</p>
+      <a class="btn btn-d" href="https://drive.google.com/drive/folders/1YTjyWhJBYzlJpJ7ibc2tZwBto0HgEiL8?usp=drive_link" target="_blank" style="border-bottom:none">Open the skills folder</a>
+    </div>
+
+    <h3 style="margin-top:28px">How to install one</h3>
+    <p style="margin-bottom:14px">Forty seconds each. Do the first one slowly, then repeat.</p>
+    <div class="rail">
+      <div class="step"><div class="step-n">1</div><div class="step-body">
+        <div class="step-t">Download the <code class="inl">.skill</code> file from Drive</div>
+        <div class="step-d">Three dots → Download. Do not unzip it.</div>
+      </div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-body">
+        <div class="step-t">In Claude: Customize → Skills</div>
+        <div class="step-d">Left sidebar, about the sixth item down.</div>
+      </div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-body">
+        <div class="step-t">Click <span class="kbd">+</span> → <strong>Create skill</strong> → <strong>Upload skill</strong></div>
+        <div class="step-d">Uploading lives under "Create skill", which is not obvious. Drag the file in. Two seconds.</div>
+      </div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-body">
+        <div class="step-t">Repeat for all twelve</div>
+        <div class="step-d">Tick them off below. Order does not matter.</div>
+      </div></div>
+    </div>
+
+    <div class="note n-warn">
+      <b>If an upload will not go through</b>
+      <p style="margin-bottom:9px">Do not fight it. There is a second way in that works just as well.</p>
+      <p style="margin-bottom:0">Open a normal Claude chat, drag the <code class="inl">.skill</code> file straight into the message box, and say: <strong>"Unpack this and install it as a skill."</strong> Claude opens it and sets it up for you. Same result, thirty seconds.</p>
+    </div>
+
+    <div style="display:none">
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:22px">
+      <table>
+        <thead><tr><th style="width:34px">✓</th><th>Skill</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox"></td><td><code class="inl">ai-marketing-employee</code></td><td>The coordinator. Sends a vague request to the right specialist below</td></tr>
+          <tr><td><input type="checkbox"></td><td><code class="inl">voice-profile-builder</code></td><td>Sharpens your voice profile. The one you personalise tonight</td></tr>
+          <tr><td><input type="checkbox"></td><td><code class="inl">linkedin-post-writer</code></td><td>Full LinkedIn posts, hook through call to action</td></tr>
+          <tr><td><input type="checkbox"></td><td><code class="inl">first-post-coach</code></td><td>Walks you through publishing when you are hesitating</td></tr>
+          <tr><td><input type="checkbox"></td><td><code class="inl">invisibility-diagnostic</code></td><td>Tells you why your content is not being seen</td></tr>
+          <tr><td><input type="checkbox"></td><td><code class="inl">linkedin-carousel-builder</code></td><td>Slide-by-slide carousel copy</td></tr>
+          <tr><td><input type="checkbox"></td><td><code class="inl">linkedin-cheatsheet-builder</code></td><td>Reference-guide graphics</td></tr>
+          <tr><td><input type="checkbox"></td><td><code class="inl">competitor-x-ray</code></td><td>Pulls apart a competitor's content and finds the gaps</td></tr>
+          <tr><td><input type="checkbox"></td><td><code class="inl">prospect-magnet</code></td><td>Turns your ICP into a search, then into outreach</td></tr>
+          <tr><td><input type="checkbox"></td><td><code class="inl">multi-platform-amplifier</code></td><td>One post becomes a tweet, a reel script, a newsletter</td></tr>
+          <tr><td><input type="checkbox"></td><td><code class="inl">weekly-content-engine</code></td><td>A full publishing week from one idea</td></tr>
+          <tr><td><input type="checkbox"></td><td><code class="inl">homework-reviewer</code></td><td>Marks your own homework before anyone else sees it</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note n-ok">
+      <b>Check the hands are attached to the brain</b>
+      <p style="margin-bottom:10px">One prompt tests both at once. Paste it into a chat inside your project.</p>
+      <div class="code" style="margin:0"><div class="code-bar"><span class="code-l">Ten second check</span><button class="copy">Copy</button></div><pre>Use my invisibility-diagnostic skill and tell me in one
+sentence who I am writing for.</pre></div>
+      <p style="font-size:14px;margin-top:11px;margin-bottom:0">It can only answer correctly if the skill loaded <em>and</em> your Business Brain is attached. A right answer means everything you built today is wired together. A generic answer means one of the two is missing.</p>
+    </div>
+
+    <h3 style="margin-top:32px">How you actually use one</h3>
+    <p style="margin-bottom:14px"><strong>There is no button.</strong> You mention the skill in a normal sentence and Claude loads it. That is the whole mechanism, and it is the part people miss.</p>
+    <div class="grid2">
+      <div class="card card-tight">
+        <h4>Name it directly</h4>
+        <div class="code" style="margin:10px 0 0"><div class="code-bar"><span class="code-l">Most reliable</span><button class="copy">Copy</button></div><pre>Use my linkedin-post-writer skill and write
+a post about [topic].</pre></div>
+      </div>
+      <div class="card card-tight">
+        <h4>Or describe the job</h4>
+        <div class="code" style="margin:10px 0 0"><div class="code-bar"><span class="code-l">Also works</span><button class="copy">Copy</button></div><pre>Write me a LinkedIn carousel about [topic],
+using whichever of my skills fits best.</pre></div>
+      </div>
+    </div>
+    <div class="note n-info">
+      <b>If nothing seems to happen</b>
+      <p>Claude did not pick it up. Say it more plainly: <em>Use the skill called linkedin-post-writer.</em> Names are exactly as written in the table, hyphens included.</p>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- FIRST POST -->
+  <section id="post">
+    <div class="sec-head">
+      <div class="sec-k">About 15 minutes</div>
+      <h2>Publish something <em>today</em>.</h2>
+      <p class="sec-lede">Not tomorrow once it is perfect. The point is not the post, it is proving to yourself that the brain you just built produces something you will put your name on.</p>
+    </div>
+
+    <div class="card">
+      <div class="code"><div class="code-bar"><span class="code-l">Paste into a chat inside your project</span><button class="copy">Copy</button></div><pre>Use my linkedin-post-writer skill.
+
+Write a post about one person who taught me something
+I still carry with me today.
+
+Here is the raw story, unpolished:
+[two or three sentences about the person and what they taught you]
+
+Use my Business Brain in project knowledge for my voice and
+my customer. 1300 to 1500 characters. End with a question
+that invites a reply, not a pitch.</pre></div>
+      <p style="margin-top:14px;margin-bottom:0">Read it out loud. If a sentence is one you would never say, tell Claude which one and why. Two rounds of that is usually enough.</p>
+    </div>
+
+    <div class="grid2" style="margin-top:16px">
+      <div class="card card-tight">
+        <h4>Publish it</h4>
+        <ul class="clean check" style="margin-bottom:0">
+          <li>You could read it aloud without wincing</li>
+          <li>A detail only you would know</li>
+          <li>Written to one person</li>
+        </ul>
+      </div>
+      <div class="card card-tight">
+        <h4>Send it back</h4>
+        <ul class="clean cross" style="margin-bottom:0">
+          <li>Could be about any business</li>
+          <li>Short punchy sentences stacked for drama</li>
+          <li>A tidy lesson at the end nobody asked for</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h4>Never posted on LinkedIn before?</h4>
+      <p style="margin-bottom:0">Better starting point than it feels like: no bad habits to unlearn, no audience expecting a particular version of you. Same exercise, one change. Make the post about why you are starting now. That is honest, genuinely interesting, and it removes the pressure to sound like an authority on day one, which is what actually stops people pressing publish.</p>
+    </div>
+
+    <div class="note n-ok">
+      <b>Then post it and drop the link in chat</b>
+      <p>This is the show-and-tell that opens Day 2.</p>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- HOMEWORK -->
+  <section id="homework">
+    <div class="sec-head">
+      <div class="sec-k">Tonight</div>
+      <h2>One task. About 15 <em>minutes</em>.</h2>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:10px">Make the Voice Profile Builder sound like you</h3>
+      <p>Your twelve skills arrived as strong templates. Tonight you personalise one, and the rest inherit your voice through the Business Brain.</p>
+      <div class="code"><div class="code-bar"><span class="code-l">Paste into a chat inside your project</span><button class="copy">Copy</button></div><pre>Use the voice-profile-builder skill.
+
+Read my Business Brain in project knowledge, then ask me
+whatever you still need to make this skill sound like me
+rather than like a template.
+
+Then rewrite the skill and give me the updated file to upload.</pre></div>
+      <p style="margin-top:14px;margin-bottom:0">If you have ten or twenty posts you wrote in the past, paste them in when it asks. That is the biggest quality jump available tonight.</p>
+    </div>
+
+    <div class="note n-info">
+      <b>Bring to Day 2</b>
+      <p>Your published post link, your Business Brain in your project's Context, and <strong>one competitor's LinkedIn profile URL</strong>. That last one is used in the first exercise tomorrow.</p>
+    </div>
+
+    <div class="note n-red">
+      <b>If you are stuck on anything</b>
+      <p>Screenshot it, paste it into Claude, and say what you were trying to do. Or type <strong>#team</strong> in the chat and someone will take you into a breakout room. Neither costs you anything.</p>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>Purely Personal · Day 1 · Build the Brain</span>
+    <span>Build Your 1st AI Employee</span>
+  </div>
+
+</div>
+
+<script>/* ── Purely Personal · shared behaviours ───────────────────────
+   PERSIST = false keeps everything in memory (nothing is written
+   to the browser). If you host these pages yourself and want
+   answers to survive a refresh, flip this to true.            */
+const PERSIST = false;
+
+function toast(msg){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);}
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('show'),2300);
+}
+function copyText(text,btn,label){
+  const done=()=>{
+    if(btn){const o=btn.textContent;btn.classList.add('done');btn.textContent='✓ Copied';
+      setTimeout(()=>{btn.classList.remove('done');btn.textContent=o;},1900);}
+    toast(label||'Copied to clipboard');
+  };
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done).catch(()=>fallback(text,done));}
+  else fallback(text,done);
+}
+function fallback(text,done){
+  const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done();}catch(e){toast('Select the text and copy manually');}
+  document.body.removeChild(ta);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.copy');if(!b)return;
+  const pre=b.closest('.code').querySelector('pre');
+  copyText(pre.innerText,b,b.dataset.label||'Copied');
+});
+window.addEventListener('scroll',()=>{
+  const p=document.getElementById('prog');if(!p)return;
+  const h=document.documentElement;
+  p.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+'%';
+},{passive:true});
+
+/* ── unsaved-work indicator ────────────────────
+   These pages hold answers in memory only. This
+   makes that visible rather than silent.        */
+function initSaveChip(getState){
+  const chip=document.getElementById('saveChip');
+  if(!chip)return;
+  let saved=false;
+  window.markSaved=()=>{saved=true;paint();};
+  window.markDirty=()=>{saved=false;paint();};
+  function paint(){
+    const n=Object.values(getState()).filter(v=>v&&String(v).trim().length>2).length;
+    chip.classList.remove('warn','saved');
+    if(n===0){chip.querySelector('span:last-child').textContent='Nothing entered yet';return;}
+    if(saved){chip.classList.add('saved');chip.querySelector('span:last-child').textContent=n+(n===1?' answer · downloaded':' answers · downloaded');}
+    else{chip.classList.add('warn');chip.querySelector('span:last-child').textContent=n+(n===1?' answer · not saved yet':' answers · not saved yet');}
+  }
+  setInterval(paint,4000);paint();
+}
+</script>
+</body>
+</html>

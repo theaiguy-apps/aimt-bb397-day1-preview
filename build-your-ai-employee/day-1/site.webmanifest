@@ -1,0 +1,21 @@
+{
+  "name": "Day 1 · The Brain and the Hands",
+  "short_name": "Day 1",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "theme_color": "#e90d41",
+  "background_color": "#fbfbf9",
+  "icons": [
+    {
+      "src": "favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
