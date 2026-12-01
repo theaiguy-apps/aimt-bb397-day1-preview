@@ -1,32 +1,47 @@
 #!/usr/bin/env node
-// Regenerates build-your-ai-employee/day-1/ from the source page + meta.json.
-//   node build.mjs              full build (HTML, images, icons, OG image)
-//   node build.mjs --no-render  skip the Chrome-rendered PNG/ICO assets
-// Env overrides: SOURCE_HTML, META_JSON, PLAYWRIGHT_CORE, CHROME_PATH
+// Regenerates build-your-ai-employee/day-1/ from tools/original.html (content) + tools/meta.json (head strings)
+// + tools/kit/ (AIMT brand kit v2: tokens.css, fonts.css, mark.svg) + tools/page.css (page styles).
+//   node tools/build.mjs              HTML, fonts, manifest; renders icons + OG image only if any are missing
+//   node tools/build.mjs --render     also re-render every icon and og-image.png
+//   node tools/build.mjs --no-render  never render
+// Env overrides: SOURCE_HTML, META_JSON, BRAND_KIT (font source dir), PLAYWRIGHT_CORE, CHROME_PATH
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const TOOLS = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(TOOLS, '..');
-const SOURCE_HTML = process.env.SOURCE_HTML || path.resolve(TOOLS, 'original.html');
-const META_JSON = process.env.META_JSON || path.resolve(TOOLS, 'meta.json');
+const KIT = path.join(TOOLS, 'kit');
+const SOURCE_HTML = process.env.SOURCE_HTML || path.join(TOOLS, 'original.html');
+const META_JSON = process.env.META_JSON || path.join(TOOLS, 'meta.json');
+const BRAND_KIT = process.env.BRAND_KIT || '/workspace/brand/aimt-brand-kit';
 const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
 const OUT = path.join(ROOT, 'build-your-ai-employee/day-1');
 const PAGE_PATH = '/build-your-ai-employee/day-1/';
 const ORIGIN = 'https://aimarketing.team';
 const IMG_NAMES = ['layout-a.webp', 'layout-b.webp'];
-const RENDER = !process.argv.includes('--no-render');
+const FORCE_RENDER = process.argv.includes('--render');
+const NO_RENDER = process.argv.includes('--no-render');
 
-const BRAND = {
-  red: '#e90d41', red100: '#ffdde5', ink: '#0d0d0f', paper: '#fbfbf9',
-};
+const OLD_BRAND = 'Purely Personal · AI Employee Challenge';
+const NEW_BRAND = 'AI Marketing Team Challenge';
+const OLD_FOOT = 'Purely Personal · Day 1 · Build the Brain';
+const NEW_FOOT = 'AI Marketing Team Challenge · Day 1 · Build the Brain';
+const OLD_SCRIPT_NOTE = '/* ── Purely Personal · shared behaviours';
+const NEW_SCRIPT_NOTE = '/* ── AI Marketing Team Challenge · shared behaviours';
+
+const C = { bk: '#070605', au: '#D9B56B', au2: '#F3E2B0', au3: '#8F6B2E', foil: '#EBD39A', hair: 'rgba(217,181,107,.28)' };
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function replaceExactly(html, from, to, count, label) {
+  const n = html.split(from).length - 1;
+  if (n !== count) throw new Error(`${label}: expected ${count} occurrence(s) of ${JSON.stringify(from)}, found ${n}`);
+  return html.split(from).join(to);
+}
 
 function webpSize(buf) {
   if (buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WEBP') throw new Error('not a WebP');
@@ -56,7 +71,41 @@ function readMeta() {
   return meta;
 }
 
-function headBlock(meta) {
+// @font-face blocks from the kit's fonts.css: file name + whether it covers Basic Latin (worth preloading).
+function readFontFaces() {
+  const css = fs.readFileSync(path.join(KIT, 'fonts.css'), 'utf8');
+  const faces = [...css.matchAll(/@font-face\{([^}]*)\}/g)].map((m) => {
+    const file = (m[1].match(/url\(fonts\/([\w.-]+\.woff2)\)/) || [])[1];
+    if (!file) throw new Error('fonts.css: @font-face without a fonts/*.woff2 url');
+    return {
+      file,
+      family: m[1].match(/font-family:'([^']+)'/)[1],
+      style: m[1].match(/font-style:(\w+)/)[1],
+      latin: /U\+0000-00FF/.test(m[1]),
+    };
+  });
+  return { css, faces };
+}
+
+function shipFonts({ css, faces }) {
+  const dir = path.join(OUT, 'fonts');
+  fs.mkdirSync(dir, { recursive: true });
+  for (const { file } of faces) {
+    const from = path.join(BRAND_KIT, 'fonts', file);
+    const to = path.join(dir, file);
+    if (fs.existsSync(from)) fs.copyFileSync(from, to);
+    else if (!fs.existsSync(to)) throw new Error(`font ${file} not found in ${BRAND_KIT}/fonts or ${dir}`);
+  }
+  // fonts.css sits next to index.html, so url(fonts/…) resolves to day-1/fonts/… from the page.
+  const out = css.replace(/^\/\*[^*]*\*\//, '/* AI Marketing Team, local web fonts (brand kit v2). Paths are relative to this file: day-1/fonts/. */');
+  fs.writeFileSync(path.join(OUT, 'fonts.css'), out);
+}
+
+function markSvg() {
+  return fs.readFileSync(path.join(KIT, 'mark.svg'), 'utf8').trim();
+}
+
+function headBlock(meta, faces) {
   const url = ORIGIN + PAGE_PATH;
   const ogImage = url + 'og-image.png';
   const ld = JSON.stringify({
@@ -67,10 +116,13 @@ function headBlock(meta) {
     url,
     inLanguage: 'en',
   }, null, 2).replace(/</g, '\\u003c');
+  const css = fs.readFileSync(path.join(KIT, 'tokens.css'), 'utf8').trim() + '\n' + fs.readFileSync(path.join(TOOLS, 'page.css'), 'utf8').trim();
+  if (/<\/style/i.test(css)) throw new Error('page CSS contains </style');
   return [
     `<link rel="canonical" href="${url}">`,
     `<meta name="robots" content="index,follow,max-image-preview:large">`,
-    `<meta name="theme-color" content="${BRAND.red}">`,
+    `<meta name="theme-color" content="${C.bk}">`,
+    `<meta name="color-scheme" content="dark">`,
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="${esc(meta.site_name)}">`,
     `<meta property="og:title" content="${esc(meta.og_title)}">`,
@@ -94,18 +146,39 @@ function headBlock(meta) {
     `<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">`,
     `<link rel="manifest" href="site.webmanifest">`,
     `<script type="application/ld+json">\n${ld}\n</script>`,
+    ...faces.filter((f) => f.latin).map((f) => `<link rel="preload" href="fonts/${f.file}" as="font" type="font/woff2" crossorigin>`),
+    `<link rel="stylesheet" href="fonts.css">`,
+    `<style>\n${css}\n</style>`,
   ].join('\n');
 }
 
-function buildHtml(src, meta) {
+function buildHtml(src, meta, faces) {
   let html = src;
+
+  const styleRe = /<style>[\s\S]*?<\/style>\n?/g;
+  if ((html.match(styleRe) || []).length !== 1) throw new Error('expected exactly one <style> block in the source');
+  html = html.replace(styleRe, '');
 
   const titleRe = /<title>[^<]*<\/title>/;
   const descRe = /<meta name="description" content="[^"]*">/;
   if (!titleRe.test(html) || !descRe.test(html)) throw new Error('source <title> / meta description not found');
   html = html.replace(titleRe, () => `<title>${esc(meta.title)}</title>`);
   html = html.replace(descRe, () => `<meta name="description" content="${esc(meta.description)}">`);
-  html = html.replace(descRe, (m) => `${m}\n${headBlock(meta)}`);
+  html = html.replace(descRe, (m) => `${m}\n${headBlock(meta, faces)}`);
+
+  // The only text edits allowed by the brief.
+  html = replaceExactly(html, `>${OLD_BRAND}<`, `>${NEW_BRAND}<`, 1, 'header brand line');
+  html = replaceExactly(html, `>${OLD_FOOT}<`, `>${NEW_FOOT}<`, 1, 'footer brand line');
+  html = replaceExactly(html, OLD_SCRIPT_NOTE, NEW_SCRIPT_NOTE, 1, 'script comment');
+  if (/Purely Personal/.test(html)) throw new Error('old brand "Purely Personal" still present');
+
+  const mark = markSvg().replace(/\n/g, '')
+    .replace('<svg ', '<svg class="mk" width="36" height="36" aria-hidden="true" focusable="false" ');
+  html = replaceExactly(html, '<span class="dot"></span>', mark, 1, 'header mark');
+
+  // Spacing now lives in page.css; the empty hidden div keeps its display:none.
+  const bodyAt = html.indexOf('<body');
+  html = html.slice(0, bodyAt) + html.slice(bodyAt).replace(/ style="([^"]*)"/g, (m, v) => (v === 'display:none' ? m : ''));
 
   const images = [];
   html = html.replace(/ src="data:image\/webp;base64,([A-Za-z0-9+/=]+)"/g, (_, b64) => {
@@ -121,51 +194,31 @@ function buildHtml(src, meta) {
   return { html, images };
 }
 
-// ── brand assets ────────────────────────────────────────────
-// .dot on the page: 11px red circle + 4px #ffdde5 ring, so inner/outer radius = 5.5/9.5.
-function dotSvg(size, bg) {
-  const c = size / 2;
-  const outer = bg ? size * 0.36 : c;
-  const inner = outer * (5.5 / 9.5);
-  const rect = bg ? `<rect width="${size}" height="${size}" fill="${bg}"/>` : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">` +
-    `${rect}<circle cx="${c}" cy="${c}" r="${outer}" fill="${BRAND.red100}"/>` +
-    `<circle cx="${c}" cy="${c}" r="${inner}" fill="${BRAND.red}"/></svg>`;
-}
-
-function ogHtml(meta, fontsUrl) {
+// ── rendered assets ─────────────────────────────────────────
+function ogHtml(meta, fontsHref) {
   const headline = esc(meta.og_image_headline);
   const accent = meta.og_image_accent ? esc(meta.og_image_accent) : '';
   const idx = accent ? headline.lastIndexOf(accent) : -1;
   const headlineHtml = idx < 0 ? headline
     : headline.slice(0, idx) + `<em>${accent}</em>` + headline.slice(idx + accent.length);
+  const mark = markSvg().replace(/\n/g, '').replace('<svg ', '<svg class="mk" width="64" height="64" ');
   return `<!DOCTYPE html><html><head><meta charset="utf-8">
-<link rel="stylesheet" href="${esc(fontsUrl)}">
+<link rel="stylesheet" href="${esc(fontsHref)}">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1200px;height:630px;overflow:hidden}
-body{
-  color:${BRAND.ink};
-  background:
-    radial-gradient(900px 420px at 88% -8%,rgba(233,13,65,.07),transparent 60%),
-    repeating-linear-gradient(0deg,transparent 0 47px,rgba(13,13,15,.045) 47px 48px),
-    repeating-linear-gradient(90deg,transparent 0 47px,rgba(13,13,15,.045) 47px 48px),
-    ${BRAND.paper};
-  padding:84px 96px 72px;display:flex;flex-direction:column;
-}
-.kick{display:flex;align-items:center;gap:22px;font-family:'JetBrains Mono',monospace;font-weight:500;
-  font-size:24px;letter-spacing:.2em;text-transform:uppercase;color:${BRAND.red}}
-.dot{width:24px;height:24px;border-radius:50%;background:${BRAND.red};box-shadow:0 0 0 9px ${BRAND.red100};flex:none;margin-left:9px}
-h1{font-family:'Rethink Sans',sans-serif;font-weight:800;font-size:92px;line-height:1.02;letter-spacing:-.032em;
-  margin-top:52px;max-width:15ch}
-h1 em{font-style:normal;color:${BRAND.red}}
-.brand{margin-top:auto;display:flex;align-items:center;gap:18px;padding-top:28px;border-top:2px solid #e7e9ec;
-  font-family:'Rethink Sans',sans-serif;font-weight:800;font-size:30px;letter-spacing:-.012em}
-.bar{width:40px;height:4px;background:${BRAND.red};flex:none}
+html,body{width:1200px;height:630px;overflow:hidden;background:${C.bk}}
+body{position:relative;padding:84px 96px 80px;display:flex;flex-direction:column;color:${C.au2};-webkit-font-smoothing:antialiased}
+body::before{content:"";position:absolute;inset:28px;border:1px solid ${C.hair};pointer-events:none}
+.kick{display:flex;align-items:center;gap:24px;font:500 28px/1.2 'Cinzel',serif;letter-spacing:.2em;text-transform:uppercase;color:${C.au}}
+.kick::before{content:"";width:56px;height:1px;background:${C.au3};flex:none}
+h1{margin-top:46px;max-width:1000px;font:300 100px/1.04 'Cormorant Garamond',serif;letter-spacing:-.02em;color:${C.au2};text-wrap:balance}
+h1 em{font-style:italic;color:${C.foil}}
+.brand{margin-top:auto;display:flex;align-items:center;gap:24px;font:500 28px/1 'Cinzel',serif;letter-spacing:.24em;text-transform:uppercase;color:${C.au2}}
+.brand .mk{flex:none;display:block}
 </style></head><body>
-<div class="kick"><span class="dot"></span><span>${esc(meta.og_image_kicker)}</span></div>
+<div class="kick">${esc(meta.og_image_kicker)}</div>
 <h1>${headlineHtml}</h1>
-<div class="brand"><span class="bar"></span><span>${esc(meta.og_image_brand)}</span></div>
+<div class="brand">${mark}<span>${esc(meta.og_image_brand)}</span></div>
 </body></html>`;
 }
 
@@ -185,7 +238,7 @@ function icoFromPngs(pngs) {
   return Buffer.concat([header, ...entries, ...pngs]);
 }
 
-function loadPlaywright() {
+export function loadPlaywright() {
   const candidates = [
     process.env.PLAYWRIGHT_CORE,
     'playwright-core',
@@ -201,95 +254,86 @@ function loadPlaywright() {
   for (const c of candidates) {
     try { return { pw: req(c), from: c }; } catch { /* try next */ }
   }
-  return null;
+  throw new Error('playwright-core not found; set PLAYWRIGHT_CORE');
 }
 
-async function renderWithPlaywright(pw, jobs) {
+async function renderAssets(meta) {
+  const { pw, from } = loadPlaywright();
+  console.log('render: playwright-core from', from);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bb397-'));
+  const svg = markSvg();
+  const iconHtml = (size) => `<!DOCTYPE html><html><head><style>html,body{margin:0;width:${size}px;height:${size}px;overflow:hidden;background:${C.bk}}svg{display:block;width:${size}px;height:${size}px}</style></head><body>${svg}</body></html>`;
+  const icons = [
+    [16, path.join(tmp, 'ico-16.png')], [32, path.join(tmp, 'ico-32.png')], [48, path.join(tmp, 'ico-48.png')],
+    [32, path.join(OUT, 'favicon-32.png')], [192, path.join(OUT, 'favicon-192.png')],
+    [512, path.join(OUT, 'favicon-512.png')], [180, path.join(OUT, 'apple-touch-icon.png')],
+  ];
   const browser = await pw.chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
   try {
-    for (const job of jobs) {
-      const page = await browser.newPage({ viewport: { width: job.width, height: job.height }, deviceScaleFactor: 1 });
-      await page.setContent(job.html, { waitUntil: 'networkidle' });
-      if (job.fonts) {
-        const ok = await page.evaluate(async (fonts) => {
-          await Promise.all(fonts.map((f) => document.fonts.load(f)));
-          await document.fonts.ready;
-          return fonts.map((f) => document.fonts.check(f));
-        }, job.fonts);
-        if (ok.includes(false)) throw new Error(`${job.out}: web fonts failed to load (${job.fonts.join(', ')})`);
-      }
-      await page.screenshot({ path: job.out, omitBackground: !!job.transparent, clip: { x: 0, y: 0, width: job.width, height: job.height } });
+    for (const [size, out] of icons) {
+      const page = await browser.newPage({ viewport: { width: size, height: size }, deviceScaleFactor: 1 });
+      await page.setContent(iconHtml(size));
+      await page.screenshot({ path: out, clip: { x: 0, y: 0, width: size, height: size } });
       await page.close();
     }
+
+    const file = path.join(tmp, 'og.html');
+    fs.writeFileSync(file, ogHtml(meta, pathToFileURL(path.join(OUT, 'fonts.css')).href));
+    const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+    await page.goto(pathToFileURL(file).href, { waitUntil: 'load' });
+    const fonts = ['500 28px "Cinzel"', '300 100px "Cormorant Garamond"', 'italic 300 100px "Cormorant Garamond"'];
+    const report = await page.evaluate(async (fonts) => {
+      await Promise.all(fonts.map((f) => document.fonts.load(f)));
+      await document.fonts.ready;
+      const box = (sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
+      const h1 = document.querySelector('h1');
+      return {
+        fonts: fonts.map((f) => document.fonts.check(f)),
+        boxes: { kick: box('.kick'), h1: box('h1'), brand: box('.brand') },
+        h1Lines: Math.round(h1.getBoundingClientRect().height / parseFloat(getComputedStyle(h1).lineHeight)),
+        overflow: document.documentElement.scrollWidth > 1200 || document.documentElement.scrollHeight > 630,
+      };
+    }, fonts);
+    if (report.fonts.includes(false)) throw new Error(`og-image: kit fonts failed to load (${fonts.join(', ')})`);
+    const { kick, h1, brand } = report.boxes;
+    const inside = (b) => b.l >= 80 && b.t >= 60 && b.r <= 1120 && b.b <= 570;
+    if (report.overflow || ![kick, h1, brand].every(inside) || h1.b > brand.t - 24 || report.h1Lines > 3) {
+      throw new Error('og-image: text clipped or crowded ' + JSON.stringify(report));
+    }
+    await page.screenshot({ path: path.join(OUT, 'og-image.png'), clip: { x: 0, y: 0, width: 1200, height: 630 } });
+    await page.close();
+    console.log(`og-image.png  headline ${report.h1Lines} line(s), fonts loaded`);
   } finally { await browser.close(); }
-}
 
-function renderWithChromeCli(jobs) {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bb397-'));
-  for (const [i, job] of jobs.entries()) {
-    const file = path.join(tmp, `job${i}.html`);
-    fs.writeFileSync(file, job.html);
-    execFileSync(CHROME, [
-      '--headless=new', '--no-sandbox', '--hide-scrollbars', '--force-device-scale-factor=1',
-      ...(job.transparent ? ['--default-background-color=00000000'] : []),
-      '--virtual-time-budget=10000', `--window-size=${job.width},${job.height}`,
-      `--screenshot=${job.out}`, pathToFileURL(file).href,
-    ], { stdio: 'ignore' });
-  }
+  fs.writeFileSync(path.join(OUT, 'favicon.ico'), icoFromPngs([16, 32, 48].map((s) => fs.readFileSync(path.join(tmp, `ico-${s}.png`)))));
   fs.rmSync(tmp, { recursive: true, force: true });
 }
 
-async function renderAssets(meta, fontsUrl) {
-  const wrap = (svg, size) => `<!DOCTYPE html><html><head><style>html,body{margin:0;background:transparent;width:${size}px;height:${size}px;overflow:hidden}svg{display:block}</style></head><body>${svg}</body></html>`;
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bb397-ico-'));
-  const icon = (size, bg, out) => ({ width: size, height: size, transparent: !bg, html: wrap(dotSvg(size, bg), size), out });
-  const jobs = [
-    icon(16, null, path.join(tmp, 'ico-16.png')),
-    icon(32, null, path.join(tmp, 'ico-32.png')),
-    icon(48, null, path.join(tmp, 'ico-48.png')),
-    icon(32, null, path.join(OUT, 'favicon-32.png')),
-    icon(192, BRAND.paper, path.join(OUT, 'favicon-192.png')),
-    icon(512, BRAND.paper, path.join(OUT, 'favicon-512.png')),
-    icon(180, BRAND.paper, path.join(OUT, 'apple-touch-icon.png')),
-    { width: 1200, height: 630, html: ogHtml(meta, fontsUrl), out: path.join(OUT, 'og-image.png'),
-      fonts: ['800 92px "Rethink Sans"', '500 24px "JetBrains Mono"'] },
-  ];
-  const found = loadPlaywright();
-  if (found) {
-    console.log('render: playwright-core from', found.from);
-    await renderWithPlaywright(found.pw, jobs);
-  } else {
-    console.log('render: playwright-core not found, using google-chrome --headless CLI');
-    renderWithChromeCli(jobs);
-  }
-  const ico = icoFromPngs([16, 32, 48].map((s) => fs.readFileSync(path.join(tmp, `ico-${s}.png`))));
-  fs.writeFileSync(path.join(OUT, 'favicon.ico'), ico);
-  fs.rmSync(tmp, { recursive: true, force: true });
-}
+const RENDERED = ['favicon.ico', 'favicon-32.png', 'favicon-192.png', 'favicon-512.png', 'apple-touch-icon.png', 'og-image.png'];
 
 async function main() {
   const src = fs.readFileSync(SOURCE_HTML, 'utf8');
   const meta = readMeta();
-  const fontsUrl = (src.match(/@import url\('([^']+)'\)/) || [])[1];
-  if (!fontsUrl) throw new Error('Google Fonts @import not found in source');
+  const fonts = readFontFaces();
 
-  const { html, images } = buildHtml(src, meta);
+  const { html, images } = buildHtml(src, meta, fonts.faces);
   fs.mkdirSync(path.join(OUT, 'img'), { recursive: true });
   fs.writeFileSync(path.join(OUT, 'index.html'), html);
   for (const img of images) {
     fs.writeFileSync(path.join(OUT, 'img', img.name), img.bytes);
     console.log(`img/${img.name}  ${img.width}x${img.height}  ${img.bytes.length} bytes`);
   }
+  shipFonts(fonts);
 
-  fs.writeFileSync(path.join(OUT, 'favicon.svg'), dotSvg(64, null) + '\n');
+  fs.writeFileSync(path.join(OUT, 'favicon.svg'), markSvg() + '\n');
   fs.writeFileSync(path.join(OUT, 'site.webmanifest'), JSON.stringify({
     name: meta.title,
     short_name: meta.short_name || 'Day 1',
     start_url: './',
     scope: './',
     display: 'browser',
-    theme_color: BRAND.red,
-    background_color: BRAND.paper,
+    theme_color: C.bk,
+    background_color: C.bk,
     icons: [
       { src: 'favicon-192.png', sizes: '192x192', type: 'image/png' },
       { src: 'favicon-512.png', sizes: '512x512', type: 'image/png' },
@@ -311,8 +355,12 @@ async function main() {
 `);
   fs.writeFileSync(path.join(ROOT, '.nojekyll'), '');
 
-  if (RENDER) await renderAssets(meta, fontsUrl);
+  const missing = RENDERED.filter((f) => !fs.existsSync(path.join(OUT, f)));
+  if (!NO_RENDER && (FORCE_RENDER || missing.length)) await renderAssets(meta);
+  else if (missing.length) console.log('skipped rendering; missing:', missing.join(', '));
   console.log('built', path.relative(ROOT, path.join(OUT, 'index.html')));
 }
 
-main().catch((e) => { console.error('build failed:', e.message); process.exit(1); });
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => { console.error('build failed:', e.message); process.exit(1); });
+}

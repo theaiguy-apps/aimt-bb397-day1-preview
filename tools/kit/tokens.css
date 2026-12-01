@@ -1,0 +1,120 @@
+/* AI Marketing Team — Atelier tokens v2 (type scale v2, 27 Nov 2026).
+   Generated from _build/build-tokens.mjs; edit there, not here.
+   Fluid sizes run linearly from a 390px to a 1440px viewport at a 16px root. */
+:root{
+  /* colour */
+  --bk:#070605;
+  --bk2:#0F0D0A;
+  --plate-top:#14110C;
+  --plate-base:#0B0907;
+  --au:#D9B56B;
+  --au2:#F3E2B0;
+  --au3:#8F6B2E;
+  --tx:#D8CCB2;
+  --mu:#C6B892;
+  --ink:#E6DCC4;
+  --err:#E07070;
+  --ok:#7BC49A;
+  --hair:rgba(217,181,107,.28);
+  --hair2:rgba(217,181,107,.14);
+  --wash:rgba(217,181,107,.06);
+  --halo:rgba(217,181,107,.12);
+
+  /* gradients (web only; email/social use the solid fallback) */
+  --grad-foil:linear-gradient(100deg,#A8823A 0%,#EBD39A 18%,#D9B56B 36%,#F6E7B4 54%,#C79B4F 74%,#F0DCA6 90%,#B8893C 100%);
+  --grad-btn:linear-gradient(100deg,#C9A156,#F3E2B0 45%,#E9CF8E 55%,#C9A156) 0 0/220% 100%;
+  --grad-brass:linear-gradient(90deg,transparent,#8F6B2E 14%,#F3E2B0 50%,#8F6B2E 86%,transparent);
+  --grad-plate:linear-gradient(180deg,#14110C,#0B0907);
+
+  /* families */
+  --font-display:"Cormorant Garamond","Cormorant",Georgia,serif;
+  --font-caps:"Cinzel","Trajan Pro",Georgia,serif;
+  --font-email:Georgia,'Times New Roman',Times,serif;
+  --c:var(--font-display);--r:var(--font-caps);
+  --fw-light:300;--fw-regular:400;--fw-medium:500;--fw-semibold:600;
+
+  /* type scale v2 — size @390 → size @1440 */
+  --fs-fine:clamp(0.9375rem, 0.9143rem + 0.0952vw, 1rem); /* 15 → 16px */
+  --fs-small:clamp(1.0313rem, 0.9964rem + 0.1429vw, 1.125rem); /* 16.5 → 18px */
+  --fs-body:clamp(1.1875rem, 1.1062rem + 0.3333vw, 1.4063rem); /* 19 → 22.5px */
+  --fs-lead:clamp(1.3125rem, 1.1964rem + 0.4762vw, 1.625rem); /* 21 → 26px */
+  --fs-h4:clamp(1.5rem, 1.2679rem + 0.9524vw, 2.125rem); /* 24 → 34px */
+  --fs-h3:clamp(1.75rem, 1.4714rem + 1.1429vw, 2.5rem); /* 28 → 40px */
+  --fs-h3-lg:clamp(2.125rem, 1.6607rem + 1.9048vw, 3.375rem); /* 34 → 54px */
+  --fs-h2:clamp(2.375rem, 1.5857rem + 3.2381vw, 4.5rem); /* 38 → 72px */
+  --fs-quote:clamp(2.25rem, 1.4607rem + 3.2381vw, 4.375rem); /* 36 → 70px */
+  --fs-h1:clamp(3rem, 2.0714rem + 3.8095vw, 5.5rem); /* 48 → 88px */
+  --fs-display:clamp(2.75rem, 1.6821rem + 4.381vw, 5.625rem); /* 44 → 90px */
+  --fs-price:clamp(3.75rem, 2.8214rem + 3.8095vw, 6.25rem); /* 60 → 100px */
+  --fs-price-sm:clamp(2.25rem, 1.7857rem + 1.9048vw, 3.5rem); /* 36 → 56px */
+  --fs-label:clamp(0.8125rem, 0.7893rem + 0.0952vw, 0.875rem); /* 13 → 14px */
+  --fs-nav:clamp(0.8125rem, 0.7893rem + 0.0952vw, 0.875rem); /* 13 → 14px */
+  --fs-wordmark:clamp(0.75rem, 0.7036rem + 0.1905vw, 0.875rem); /* 12 → 14px */
+  --fs-btn:clamp(0.875rem, 0.8518rem + 0.0952vw, 0.9375rem); /* 14 → 15px */
+  --fs-btn-sm:clamp(0.8125rem, 0.7893rem + 0.0952vw, 0.875rem); /* 13 → 14px */
+  --fs-tag:clamp(0.75rem, 0.7268rem + 0.0952vw, 0.8125rem); /* 12 → 13px */
+
+  /* line-height */
+  --lh-hero:0.95;
+  --lh-price:0.92;
+  --lh-display:1.04;
+  --lh-heading:1.12;
+  --lh-quote:1.1;
+  --lh-statement:1.2;
+  --lh-label:1.4;
+  --lh-lead:1.55;
+  --lh-body:1.65;
+  --lh-ui:1;
+
+  /* tracking */
+  --ls-hero:-0.028em;
+  --ls-display:-0.018em;
+  --ls-tight:-0.01em;
+  --ls-body:0;
+  --ls-label:0.24em;
+  --ls-nav:0.16em;
+  --ls-wordmark:0.24em;
+  --ls-btn:0.18em;
+  --ls-tag:0.12em;
+
+  /* space */
+  --sp-1:0.25rem;
+  --sp-2:0.5rem;
+  --sp-3:0.75rem;
+  --sp-4:1rem;
+  --sp-5:1.5rem;
+  --sp-6:2rem;
+  --sp-7:3rem;
+  --sp-8:4rem;
+  --sp-9:6rem;
+  --sp-10:8rem;
+  --pi:clamp(1.25rem, 4vw, 4rem);
+  --sp-section:clamp(5rem, 10vw, 10.5rem);
+  --sp-intro:clamp(3rem, 6vw, 5.5rem);
+  --sp-card:clamp(1.6rem, 3vw, 3.2rem);
+  --wrapw:1380px;
+  --measure:36rem;
+  --measure-lead:34rem;
+
+  /* radius, borders, shadow */
+  --r-0:0;
+  --r-1:1px;
+  --r-sm:4px;
+  --r-circle:50%;
+  --bd-hair:1px solid rgba(217,181,107,.28);
+  --bd-soft:1px solid rgba(217,181,107,.14);
+  --bd-gold:1px solid #D9B56B;
+  --sh-plate:inset 0 1px 0 rgba(243,226,176,.09), inset 0 0 0 1px rgba(217,181,107,.11), 0 1px 0 rgba(0,0,0,.7), 0 40px 70px -40px rgba(0,0,0,.95);
+  --sh-btn:inset 0 1px 0 rgba(255,250,235,.55), inset 0 -1px 0 rgba(90,64,24,.5), 0 14px 30px -18px rgba(217,181,107,.6);
+  --sh-btn-hover:inset 0 1px 0 rgba(255,250,235,.6), inset 0 -1px 0 rgba(90,64,24,.5), 0 20px 40px -18px rgba(217,181,107,.75);
+  --sh-glow:0 0 120px rgba(217,181,107,.1);
+  --sh-focus:0 0 0 6px rgba(217,181,107,.12);
+
+  /* motion */
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ease-hand:cubic-bezier(.62,-.04,.22,1.1);
+  --dur-fast:0.5s;
+  --dur-base:0.8s;
+  --dur-slow:1.2s;
+}
+@media (max-width:600px){:root{--ls-btn:.14em;--ls-wordmark:.16em}}
