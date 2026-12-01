@@ -10,9 +10,10 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const SOURCE_HTML = process.env.SOURCE_HTML || path.resolve(ROOT, '../source/original.html');
-const META_JSON = process.env.META_JSON || path.resolve(ROOT, '../meta.json');
+const TOOLS = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(TOOLS, '..');
+const SOURCE_HTML = process.env.SOURCE_HTML || path.resolve(TOOLS, 'original.html');
+const META_JSON = process.env.META_JSON || path.resolve(TOOLS, 'meta.json');
 const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
 const OUT = path.join(ROOT, 'build-your-ai-employee/day-1');
 const PAGE_PATH = '/build-your-ai-employee/day-1/';

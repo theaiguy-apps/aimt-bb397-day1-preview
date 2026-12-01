@@ -4,9 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const SOURCE_HTML = process.env.SOURCE_HTML || path.resolve(ROOT, '../source/original.html');
-const META_JSON = process.env.META_JSON || path.resolve(ROOT, '../meta.json');
+const TOOLS = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(TOOLS, '..');
+const SOURCE_HTML = process.env.SOURCE_HTML || path.resolve(TOOLS, 'original.html');
+const META_JSON = process.env.META_JSON || path.resolve(TOOLS, 'meta.json');
 const OUT = path.join(ROOT, 'build-your-ai-employee/day-1');
 const URL = 'https://aimarketing.team/build-your-ai-employee/day-1/';
 
